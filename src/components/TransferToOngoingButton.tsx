@@ -64,7 +64,7 @@ export function TransferToOngoingButton({
           <AlertDialogCancel disabled={pending}>Cancel</AlertDialogCancel>
           <AlertDialogAction onClick={handleConfirm} disabled={pending}>
             {pending
-              ? "Transferring..."
+              ? "Transferring…"
               : `Transfer ${transferableCount} ${noun}`}
           </AlertDialogAction>
         </AlertDialogFooter>

@@ -16,7 +16,7 @@ const HELP_STEPS = [
   },
   {
     title: "Zenka",
-    body: 'Kalo emang buntu, baru hubungi guwe. Medsos gw ada di button website pribadi gw, di section "Why is this a Thing?" homepage BATON.',
+    body: "Kalo emang buntu, baru hubungi guwe. Medsos gw ada di button website pribadi gw, di section “Why is this a Thing?” homepage BATON.",
   },
 ];
 
@@ -85,7 +85,7 @@ export function OnboardingSection() {
       <RoleMatrix />
       <p className="text-caption">
         Overlord itu cuma gw, dan nggak bakal ada yang lain. Kalau ada yang
-        kerasa &quot;kok gw nggak bisa X&quot;, kemungkinan itu emang fitur
+        kerasa “kok gw nggak bisa X”, kemungkinan itu emang fitur
         khusus role di atas lu.
       </p>
       <HandoverNote className="text-caption" />

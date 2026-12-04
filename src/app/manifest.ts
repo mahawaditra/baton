@@ -1,3 +1,4 @@
+import { THEME_COLORS } from "@/lib/theme-colors";
 import type { MetadataRoute } from "next";
 import { headers } from "next/headers";
 import { isAdminHost } from "@/lib/admin/admin-host";
@@ -43,8 +44,8 @@ const SHARED: Omit<MetadataRoute.Manifest, "name" | "short_name" | "description"
   scope: "/",
   display: "standalone",
   orientation: "portrait",
-  background_color: "#11111f",
-  theme_color: "#11111f",
+  background_color: THEME_COLORS.dark,
+  theme_color: THEME_COLORS.dark,
   lang: "id",
   categories: ["productivity", "utilities"],
   icons: ICONS,

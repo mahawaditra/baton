@@ -15,8 +15,11 @@ import {
 } from "@tanstack/react-table";
 import { ArrowUp, ArrowDown, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 const INTERACTIVE_SELECTOR = "a, button, input, select, textarea, label";
+
+const ROW_BATCH = 50;
 
 export function EmptyCell() {
   return <span className="text-muted-foreground">—</span>;
@@ -49,6 +52,7 @@ export function DataTable<T>({
 }) {
   const router = useRouter();
   const [internalSorting, setInternalSorting] = useState<SortingState>([]);
+  const [rowLimit, setRowLimit] = useState(ROW_BATCH);
   const sorting = controlledSorting ?? internalSorting;
   const onSortingChange = controlledOnSortingChange ?? setInternalSorting;
 
@@ -62,6 +66,8 @@ export function DataTable<T>({
     getSortedRowModel: getSortedRowModel(),
   });
 
+  const rows = table.getRowModel().rows;
+  const hiddenRowCount = Math.max(rows.length - rowLimit, 0);
   const columnCount = columns.length;
   const containerRef = useRef<HTMLDivElement>(null);
   const tableRef = useRef<HTMLTableElement>(null);
@@ -213,7 +219,7 @@ table.data-table tbody td:hover {
           ))}
         </thead>
         <tbody>
-          {table.getRowModel().rows.map((row) => {
+          {rows.slice(0, rowLimit).map((row) => {
             const href = getRowHref(row.original);
             return (
               <tr
@@ -249,6 +255,29 @@ table.data-table tbody td:hover {
           })}
         </tbody>
       </table>
+      {hiddenRowCount > 0 && (
+        <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-3">
+          <span className="tabular text-caption text-muted-foreground">
+            Showing {rowLimit} of {rows.length}
+          </span>
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setRowLimit((limit) => limit + ROW_BATCH)}
+            >
+              Show {Math.min(ROW_BATCH, hiddenRowCount)} more
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setRowLimit(rows.length)}
+            >
+              Show all
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

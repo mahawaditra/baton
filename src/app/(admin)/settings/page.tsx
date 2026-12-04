@@ -122,7 +122,7 @@ export default async function SettingsPage() {
                           <SubmitButton
                             variant="outline"
                             size="xs"
-                            pendingText="..."
+                            pendingText="…"
                           >
                             {admin.isActive ? "Deactivate" : "Activate"}
                           </SubmitButton>

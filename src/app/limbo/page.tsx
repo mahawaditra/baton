@@ -1,3 +1,4 @@
+import { THEME_COLORS } from "@/lib/theme-colors";
 import type { Metadata, Viewport } from "next";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/admin/require-admin";
@@ -7,7 +8,7 @@ import { LimboShell } from "./LimboShell";
 export const maxDuration = 30;
 
 export const viewport: Viewport = {
-  themeColor: "#11111f",
+  themeColor: THEME_COLORS.dark,
 };
 
 export const metadata: Metadata = {

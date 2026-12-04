@@ -140,9 +140,7 @@ export function LimboForm() {
       </button>
 
       {processing && (
-        <p className="text-caption text-muted-foreground">
-          Processing photo...
-        </p>
+        <p className="text-caption text-muted-foreground">Processing photo…</p>
       )}
       {previewUrl && !processing && (
         <p className="text-caption text-muted-foreground">
@@ -158,8 +156,8 @@ export function LimboForm() {
       <div ref={holdRef}>
         <HoldButton
           label="Hold to sacrifice yourself"
-          holdingLabel="Keep holding..."
-          pendingLabel="Goodbye..."
+          holdingLabel="Keep holding…"
+          pendingLabel="Goodbye…"
           pending={pending}
           disabled={!file || processing}
           size="lg"

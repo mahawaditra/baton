@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import type { Good, ItemCondition } from "@/generated/prisma/client";
 import { DataTable } from "@/components/DataTable";
 import { columns } from "./columns";
@@ -15,6 +15,7 @@ import { Hash, MapPin } from "lucide-react";
 import { toggleSetValue } from "@/lib/utils";
 import { SegmentedControl } from "@/components/SegmentedControl";
 import { useTableFit } from "@/lib/use-table-fit";
+import { useUrlOption, useUrlSet, useUrlText } from "@/lib/use-url-state";
 
 const MOBILE_SORT_OPTIONS = [
   { id: "location", label: "Location" },
@@ -22,6 +23,8 @@ const MOBILE_SORT_OPTIONS = [
 ] as const;
 
 type MobileSort = (typeof MOBILE_SORT_OPTIONS)[number]["id"];
+
+const MOBILE_SORT_IDS = MOBILE_SORT_OPTIONS.map((option) => option.id);
 
 const CONDITION_VALUES: ItemCondition[] = ["ok", "need_repair", "retired", "lost"];
 
@@ -56,12 +59,14 @@ export function GoodsExplorer({
   goods: Good[];
   action?: React.ReactNode;
 }) {
-  const [search, setSearch] = useState("");
-  const [locationFilter, setLocationFilter] = useState<Set<string>>(new Set());
-  const [conditionFilter, setConditionFilter] = useState<Set<string>>(
-    new Set(),
+  const [search, setSearch] = useUrlText("q");
+  const [locationFilter, setLocationFilter] = useUrlSet("location");
+  const [conditionFilter, setConditionFilter] = useUrlSet("condition");
+  const [mobileSort, setMobileSort] = useUrlOption<MobileSort>(
+    "sort",
+    MOBILE_SORT_IDS,
+    "location",
   );
-  const [mobileSort, setMobileSort] = useState<MobileSort>("location");
   const { rootRef, tableFits, onOverflow } = useTableFit();
 
   function handleReset() {
@@ -169,6 +174,11 @@ export function GoodsExplorer({
       <div ref={rootRef} className="hidden flex-col gap-4 lg:flex">
         <div className="flex flex-wrap items-center gap-2">
           <Input
+            type="search"
+            name="q"
+            aria-label="Search goods"
+            autoComplete="off"
+            spellCheck={false}
             placeholder="Search name, brand, location, registration no…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -206,6 +216,11 @@ export function GoodsExplorer({
 
       <div className="flex flex-col gap-3 lg:hidden">
         <Input
+          type="search"
+          name="q"
+          aria-label="Search goods"
+          autoComplete="off"
+          spellCheck={false}
           placeholder="Search goods…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}

@@ -38,7 +38,7 @@ export function NotifyAndRejectPanel({
           className="flex flex-col gap-2"
         >
           <SubmitButton
-            pendingText="Notifying..."
+            pendingText="Notifying…"
             size="lg"
             disabled={!canNotify}
             className="w-full"

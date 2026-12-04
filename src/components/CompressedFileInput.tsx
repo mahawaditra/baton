@@ -91,7 +91,7 @@ export function CompressedFileInput({
         <p className="text-xs text-muted-foreground">
           {progress && progress.total > 1
             ? `Memproses foto ${progress.current} dari ${progress.total}...`
-            : "Memproses foto..."}
+            : "Memproses foto…"}
         </p>
       )}
     </div>

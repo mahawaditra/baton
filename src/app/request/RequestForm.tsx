@@ -41,7 +41,7 @@ const SUCCESS_NOTES = [
   },
   {
     icon: Mail,
-    text: 'Email belum masuk dalam beberapa menit? Cek folder Spam dan tandai "Bukan spam". Nyalakan juga notifikasi email biar gak kelewatan update status.',
+    text: "Email belum masuk dalam beberapa menit? Cek folder Spam dan tandai “Bukan spam”. Nyalakan juga notifikasi email biar gak kelewatan update status.",
   },
 ] as const;
 
@@ -236,8 +236,9 @@ export function RequestForm() {
                 {...control}
                 name="name"
                 type="text"
+                autoComplete="name"
                 maxLength={100}
-                placeholder="Nama lengkap kamu"
+                placeholder="Nama lengkap kamu…"
                 defaultValue={state.fields.name ?? ""}
                 required
               />
@@ -249,8 +250,9 @@ export function RequestForm() {
                 {...control}
                 name="nickname"
                 type="text"
+                autoComplete="nickname"
                 maxLength={100}
-                placeholder="Nama panggilan kamu, kalau ada"
+                placeholder="Nama panggilan kamu, kalau ada…"
                 defaultValue={state.fields.nickname ?? ""}
               />
             )}
@@ -261,9 +263,10 @@ export function RequestForm() {
                 {...control}
                 name="year"
                 type="text"
+                autoComplete="off"
                 maxLength={4}
                 inputMode="numeric"
-                placeholder="mis. 2023"
+                placeholder="mis. 2023…"
                 className="tabular"
                 defaultValue={state.fields.year ?? ""}
                 required
@@ -283,6 +286,8 @@ export function RequestForm() {
                 {...control}
                 name="email"
                 type="email"
+                autoComplete="email"
+                spellCheck={false}
                 placeholder="nama@email.com"
                 defaultValue={state.fields.email ?? ""}
                 required
@@ -296,6 +301,7 @@ export function RequestForm() {
                   {...control}
                   name="phone"
                   type="tel"
+                  autoComplete="tel"
                   maxLength={20}
                   placeholder="+62 8xx xxxx xxxx"
                   className="tabular"
@@ -310,8 +316,11 @@ export function RequestForm() {
                   {...control}
                   name="lineId"
                   type="text"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
                   maxLength={20}
-                  placeholder="ID LINE kamu"
+                  placeholder="ID LINE kamu…"
                   defaultValue={state.fields.lineId ?? ""}
                   required
                 />
@@ -329,7 +338,7 @@ export function RequestForm() {
                 required
               >
                 <SelectTrigger {...control} className="w-full">
-                  <SelectValue placeholder="Pilih instrumen..." />
+                  <SelectValue placeholder="Pilih instrumen…" />
                 </SelectTrigger>
                 <SelectContent>
                   {REQUESTABLE_INSTRUMENT_TYPES.map((type) => (
@@ -350,7 +359,7 @@ export function RequestForm() {
             size="lg"
             className="w-full sm:w-auto sm:px-6"
           >
-            {isPending ? "Mengirim..." : "Kirim permintaan"}
+            {isPending ? "Mengirim…" : "Kirim permintaan"}
             <ArrowRight className="h-4 w-4" strokeWidth={2} />
           </Button>
         </div>

@@ -16,7 +16,7 @@ export function LoanableCheckbox({
     <label
       title={
         blocked
-          ? 'Not loanable while Condition is "Pensiun" or "Hilang"'
+          ? "Not loanable while Condition is “Pensiun” or “Hilang”"
           : undefined
       }
       className={cn(

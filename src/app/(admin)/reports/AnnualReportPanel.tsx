@@ -115,13 +115,13 @@ export function AnnualReportPanel({
 
         <div className="flex items-center gap-2">
           <Button onClick={handleGenerate} disabled={loading} variant="outline">
-            {loading ? "Generating report..." : "Generate report"}
+            {loading ? "Generating report…" : "Generate report"}
           </Button>
 
           {preview && (
             <AlertDialog open={dialogOpen} onOpenChange={setDialogOpen}>
               <AlertDialogTrigger render={<Button disabled={saving} />}>
-                {saving ? "Saving..." : "Save to History"}
+                {saving ? "Saving…" : "Save to History"}
               </AlertDialogTrigger>
               <AlertDialogContent className="sm:max-w-[480px]">
                 <AlertDialogHeader>
@@ -137,7 +137,7 @@ export function AnnualReportPanel({
                 <AlertDialogFooter>
                   <AlertDialogCancel>Cancel</AlertDialogCancel>
                   <AlertDialogAction onClick={handleSave} disabled={saving}>
-                    {saving ? "Saving..." : "Create report"}
+                    {saving ? "Saving…" : "Create report"}
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>

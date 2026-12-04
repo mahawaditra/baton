@@ -86,7 +86,7 @@ export function ExtendForm({
           />
 
           <Button type="submit" disabled={isPending} className="self-start">
-            {isPending ? "Memproses..." : "Buat kontrak perpanjangan"}
+            {isPending ? "Memproses…" : "Buat kontrak perpanjangan"}
           </Button>
         </form>
       </CardContent>

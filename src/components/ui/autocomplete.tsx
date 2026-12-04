@@ -25,7 +25,7 @@ function AutocompleteInput({
     <AutocompletePrimitive.Input
       data-slot="autocomplete-input"
       className={cn(
-        "flex h-10 w-full rounded border border-input bg-surface px-3 py-2 text-sm outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-(--cursor-unavailable) disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+        "flex h-10 w-full rounded border border-input bg-surface px-3 py-2 text-base outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-(--cursor-unavailable) disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
         className,
       )}
       {...props}
@@ -49,7 +49,7 @@ function AutocompleteContent({
         <AutocompletePrimitive.Popup
           data-slot="autocomplete-content"
           className={cn(
-            "max-h-(--available-height) w-(--anchor-width) overflow-x-hidden overflow-y-auto nest-radius-md nest-inset-[5px] rounded-md border border-border bg-popover text-popover-foreground shadow-md",
+            "max-h-(--available-height) w-(--anchor-width) overflow-x-hidden overflow-y-auto overscroll-contain nest-radius-md nest-inset-[5px] rounded-md border border-border bg-popover text-popover-foreground shadow-md",
             className,
           )}
           {...props}

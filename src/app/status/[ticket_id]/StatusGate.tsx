@@ -201,7 +201,7 @@ export function StatusGate({
           </div>
         </TicketHero>
 
-        <main className={TICKET_MAIN_CLASS}>
+        <main id="main" className={TICKET_MAIN_CLASS}>
           <Card className="gap-0 py-0">
             <CardContent className="flex flex-col gap-5 py-6">
               {LOAN_STEP_LABELS.map((label) => (
@@ -241,7 +241,7 @@ export function StatusGate({
           </div>
         </TicketHero>
 
-        <main className={TICKET_MAIN_CLASS}>
+        <main id="main" className={TICKET_MAIN_CLASS}>
           {step === "exception" ? (
             <Notice
               tone={data.status === "cancelled" ? "neutral" : "danger"}
@@ -346,7 +346,7 @@ export function StatusGate({
                 }}
               >
                 <Download className="h-4 w-4" strokeWidth={2} />
-                {downloadPending ? "Menyiapkan..." : "Download kontrak"}
+                {downloadPending ? "Menyiapkan…" : "Download kontrak"}
               </Button>
             </div>
           )}
@@ -472,11 +472,12 @@ export function StatusGate({
               type="text"
               autoCapitalize="characters"
               autoComplete="off"
-              placeholder="6 karakter dari email"
+              spellCheck={false}
+              placeholder="6 karakter dari email…"
               className="tabular tracking-[0.12em] placeholder:tracking-normal"
               required
             />
-            <SubmitButton pendingText="Memeriksa..." className="mt-1 w-full">
+            <SubmitButton pendingText="Memeriksa…" className="mt-1 w-full">
               Buka status
             </SubmitButton>
           </form>

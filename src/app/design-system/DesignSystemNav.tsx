@@ -94,7 +94,10 @@ export function DesignSystemChips() {
   }, [active]);
 
   return (
-    <div className="sticky top-0 z-20 -mx-6 bg-background/95 pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] pb-2.5 backdrop-blur-sm lg:hidden">
+    <div
+      data-sticky-top
+      className="sticky top-0 z-20 -mx-6 bg-background/95 pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] pb-2.5 backdrop-blur-sm lg:hidden"
+    >
       <nav
         ref={chipsRef}
         aria-label="Design system sections"
@@ -130,7 +133,7 @@ export function DesignSystemNav() {
   return (
     <nav
       aria-label="Design system sections"
-      className="sticky top-6 hidden max-h-[calc(100svh-3rem)] self-start overflow-y-auto pr-2 lg:block"
+      className="sticky top-6 hidden max-h-[calc(100svh-3rem)] self-start overflow-y-auto overscroll-contain pr-2 lg:block"
     >
       <ol className="flex flex-col gap-5">
         {NAV_GROUPS.map((group) => {

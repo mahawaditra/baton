@@ -96,7 +96,7 @@ function BrandMark() {
         className="text-[2rem] text-gold"
       />
       <div>
-        <div className="text-base font-extrabold tracking-tight">BATON</div>
+        <div translate="no" className="text-base font-extrabold tracking-tight">BATON</div>
         <div className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
           Admin
         </div>
@@ -148,7 +148,7 @@ export function AdminNav({
     ).find((item) => isActive(pathname, item.href))?.label ?? "Admin";
 
   const navGroups = (
-    <nav className="flex flex-1 flex-col gap-4 overflow-y-auto">
+    <nav className="flex flex-1 flex-col gap-4 overflow-y-auto overscroll-contain">
       {NAV_GROUPS.map((group) => (
         <div key={group.label}>
           <div className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
@@ -281,7 +281,7 @@ export function AdminNav({
 
   return (
     <>
-      <aside className="admin-sidebar sticky top-0 hidden h-screen w-60 shrink-0 flex-col gap-6 overflow-y-auto border-r border-border bg-hero-bg p-4 text-foreground lg:flex">
+      <aside className="admin-sidebar sticky top-0 hidden h-screen w-60 shrink-0 flex-col gap-6 overflow-y-auto overscroll-contain border-r border-border bg-hero-bg p-4 text-foreground lg:flex">
         <BrandMark />
         {navGroups}
         {userFooter}
@@ -289,6 +289,7 @@ export function AdminNav({
 
       <header
         data-admin-shell
+        data-sticky-top
         className="sticky top-[env(safe-area-inset-top,0px)] z-20 flex items-center gap-3 border-b border-border bg-surface px-4 py-3 lg:hidden"
       >
         <Dialog.Root open={drawerOpen} onOpenChange={setDrawerOpen}>
@@ -311,7 +312,7 @@ export function AdminNav({
                 </Dialog.Close>
               </div>
 
-              <div className="flex-1 overflow-y-auto p-3">{navGroups}</div>
+              <div className="flex-1 overflow-y-auto overscroll-contain p-3">{navGroups}</div>
 
               <div className="p-4">{userFooter}</div>
             </Dialog.Popup>

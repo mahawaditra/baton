@@ -257,11 +257,11 @@ export function AddendumForm({
             {isCompressing
               ? compressProgress && compressProgress.total > 1
                 ? `Memproses foto ${compressProgress.current} dari ${compressProgress.total}...`
-                : "Memproses..."
+                : "Memproses…"
               : isValidating
-                ? "Memeriksa foto..."
+                ? "Memeriksa foto…"
                 : isPending
-                  ? "Mengirim..."
+                  ? "Mengirim…"
                   : "Kirim addendum"}
           </Button>
         </form>

@@ -70,7 +70,7 @@ export function CreateInstrumentForm({
               <AutocompleteInput
                 {...control}
                 maxLength={100}
-                placeholder="e.g. Strings"
+                placeholder="e.g. Strings…"
                 required
               />
               <AutocompleteContent>
@@ -95,7 +95,7 @@ export function CreateInstrumentForm({
               <AutocompleteInput
                 {...control}
                 maxLength={100}
-                placeholder="e.g. Timpani"
+                placeholder="e.g. Timpani…"
                 required
               />
               <AutocompleteContent>
@@ -168,8 +168,8 @@ export function CreateInstrumentForm({
             onCheckedChange={setIsLoanable}
           />
           <p className="text-xs text-foreground-2">
-            Note: setting Condition to &quot;Pensiun&quot; or &quot;Hilang&quot;
-            will force this off automatically, regardless of this checkbox.
+            Note: setting Condition to “Pensiun” or “Hilang” will force this off
+            automatically, regardless of this checkbox.
           </p>
         </div>
 
@@ -186,7 +186,7 @@ export function CreateInstrumentForm({
 
       <div className="flex gap-2">
         <Button type="submit" disabled={isPending}>
-          {isPending ? "Creating..." : "Create"}
+          {isPending ? "Creating…" : "Create"}
         </Button>
         <Link
           href="/instruments"

@@ -76,7 +76,10 @@ export default function DesignSystemPage() {
       </header>
 
       <ActiveSectionProvider>
-        <main className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 px-6 py-10 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12">
+        <main
+          id="main"
+          className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 px-6 py-10 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12"
+        >
           <DesignSystemNav />
           <div className="flex min-w-0 flex-col gap-12">
             <DesignSystemChips />

@@ -245,7 +245,7 @@ export function LoanSettingsForm({
               maxLength={16}
               label="KTP number"
               defaultValue={loanSettings?.signatoryKtpNumber ?? ""}
-              placeholder="16 digit"
+              placeholder="16 digit…"
               errors={errors}
             />
             <SettingsField
@@ -267,7 +267,7 @@ export function LoanSettingsForm({
               maxLength={60}
               label="Faculty"
               defaultValue={signatoryFacultyMajor.faculty}
-              placeholder="e.g. FT"
+              placeholder="e.g. FT…"
               errors={errors}
             />
             <SettingsField
@@ -275,7 +275,7 @@ export function LoanSettingsForm({
               maxLength={60}
               label="Major"
               defaultValue={signatoryFacultyMajor.major}
-              placeholder="e.g. Teknik Elektro"
+              placeholder="e.g. Teknik Elektro…"
               errors={errors}
             />
             <SettingsField
@@ -372,13 +372,13 @@ export function LoanSettingsForm({
               disabled={isPending}
               className="bg-gold text-hero-bg hover:bg-gold-hover"
             >
-              {isPending ? "Saving..." : "Save loan settings"}
+              {isPending ? "Saving…" : "Save loan settings"}
             </Button>
           </div>
         </div>
       ) : (
         <Button type="submit" disabled={isPending} className="self-start">
-          {isPending ? "Saving..." : "Save loan settings"}
+          {isPending ? "Saving…" : "Save loan settings"}
         </Button>
       )}
       </fieldset>

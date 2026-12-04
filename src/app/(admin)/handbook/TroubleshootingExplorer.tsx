@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import { Search } from "lucide-react";
 import { EmptyState } from "@/components/EmptyState";
 import { SegmentedControl } from "@/components/SegmentedControl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn, staggerStyle } from "@/lib/utils";
+import { useUrlOption, useUrlText } from "@/lib/use-url-state";
 import { HandbookAccordionRow } from "./HandbookAccordionRow";
 import { Notice } from "@/components/Notice";
 import {
@@ -23,6 +23,8 @@ const OWNER_FILTERS = [
   { id: "ketua", label: "Ketua" },
   { id: "zenka", label: "Zenka" },
 ] as const;
+
+const OWNER_FILTER_IDS = OWNER_FILTERS.map((option) => option.id);
 
 const OWNER_CHIP_CLASS: Record<TroubleshootingOwner, string> = {
   self: "bg-success-soft text-success-soft-foreground",
@@ -86,8 +88,12 @@ function EntryRow({
 }
 
 export function TroubleshootingExplorer() {
-  const [query, setQuery] = useState("");
-  const [owner, setOwner] = useState<TroubleshootingOwner | "all">("all");
+  const [query, setQuery] = useUrlText("q");
+  const [owner, setOwner] = useUrlOption<TroubleshootingOwner | "all">(
+    "owner",
+    OWNER_FILTER_IDS,
+    "all",
+  );
   const isSearching = query.trim().length > 0;
 
   const groups = filterTroubleshootingGroups(
@@ -112,8 +118,11 @@ export function TroubleshootingExplorer() {
           />
           <Input
             type="search"
+            name="q"
             aria-label="Cari masalah"
-            placeholder="Cari gejala, misal: foto, LINE"
+            autoComplete="off"
+            spellCheck={false}
+            placeholder="Cari gejala, misal: foto, LINE…"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             className="pl-9"

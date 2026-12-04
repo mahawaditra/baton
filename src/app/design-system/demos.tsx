@@ -152,7 +152,7 @@ export function FieldDemo() {
         )}
       </Field>
       <Field label="Nama panggilan" optional>
-        {(control) => <Input {...control} placeholder="Kalau ada" />}
+        {(control) => <Input {...control} placeholder="Kalau ada…" />}
       </Field>
       <Field label="Angkatan" error="Angkatan harus 4 digit angka">
         {(control) => <Input {...control} defaultValue="23" />}

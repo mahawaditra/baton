@@ -165,7 +165,7 @@ export function DocumentReviewSection({
                       <Textarea
                         id={`notes_${doc.id}`}
                         name={`notes_${doc.id}`}
-                        placeholder="Reason for rejection"
+                        placeholder="Reason for rejection…"
                       />
                     </div>
                   </div>
@@ -185,10 +185,10 @@ export function DocumentReviewSection({
               <SubmitButton
                 pendingText={
                   anyRejected
-                    ? "Notifying..."
+                    ? "Notifying…"
                     : isExtension
-                      ? "Submitting..."
-                      : "Confirming..."
+                      ? "Submitting…"
+                      : "Confirming…"
                 }
                 disabled={!allDecided}
                 className="h-auto w-full py-2.5 whitespace-normal"

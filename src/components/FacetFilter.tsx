@@ -42,7 +42,7 @@ export function FacetFilter({
         className="w-56 nest-radius-md nest-inset-[9px] p-2"
         align="start"
       >
-        <div className="flex max-h-64 flex-col gap-0.5 overflow-y-auto">
+        <div className="flex max-h-64 flex-col gap-0.5 overflow-y-auto overscroll-contain">
           {options.map((option) => (
             <label
               key={option}

@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useOptimistic, useState, useTransition } from "react";
+import { useMemo, useOptimistic, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { useUrlText } from "@/lib/use-url-state";
 import type { BorrowingRequestStatus } from "@/generated/prisma/client";
 import { DataTable } from "@/components/DataTable";
 import { useTableFit } from "@/lib/use-table-fit";
@@ -115,7 +116,7 @@ export function RequestsExplorer({
   filters: React.ReactNode;
   transferableCount: number;
 }) {
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useUrlText("q");
   const { rootRef, tableFits, onOverflow } = useTableFit();
 
   const filtered = useMemo(() => {
@@ -222,6 +223,11 @@ export function RequestsExplorer({
       <div ref={rootRef} className="hidden flex-col gap-4 md:flex">
         <div className="flex items-center gap-3">
           <Input
+            type="search"
+            name="q"
+            aria-label="Search requests"
+            autoComplete="off"
+            spellCheck={false}
             placeholder="Search ticket ID, name, year, instrument, status…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -263,6 +269,11 @@ export function RequestsExplorer({
 
       <div className="flex flex-col gap-3 md:hidden">
         <Input
+          type="search"
+          name="q"
+          aria-label="Search requests"
+          autoComplete="off"
+          spellCheck={false}
           placeholder="Search requests…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}

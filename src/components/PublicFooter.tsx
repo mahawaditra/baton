@@ -29,7 +29,10 @@ export async function PublicFooter({
       <div className={cn("mx-auto", containerClassName)}>
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="-mt-[3px] font-heading text-[3.125rem] leading-none font-extrabold tracking-tighter text-hero-fg [mask-image:linear-gradient(to_bottom,transparent,#000_70%)]">
+            <p
+              translate="no"
+              className="-mt-[3px] font-heading text-[3.125rem] leading-none font-extrabold tracking-tighter text-hero-fg [mask-image:linear-gradient(to_bottom,transparent,#000_70%)]"
+            >
               BATON
             </p>
             <p className="mt-[9px] text-caption text-hero-fg/70">

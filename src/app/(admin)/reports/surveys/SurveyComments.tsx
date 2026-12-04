@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useUrlText } from "@/lib/use-url-state";
 import { Search } from "lucide-react";
 import type { SurveyCommentSummary } from "@/lib/survey/survey-report";
 import { EmptyState } from "@/components/EmptyState";
@@ -55,7 +56,7 @@ export function SurveyComments({
 }: {
   comments: SurveyCommentSummary[];
 }) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useUrlText("q");
   const total = comments.reduce((sum, c) => sum + c.entries.length, 0);
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -72,8 +73,11 @@ export function SurveyComments({
             />
             <Input
               type="search"
+              name="q"
               aria-label="Search comments"
-              placeholder="Search comments"
+              autoComplete="off"
+              spellCheck={false}
+              placeholder="Search comments…"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               className="pl-9"
@@ -104,7 +108,7 @@ export function SurveyComments({
                 </span>
               </CardHeader>
               <CardContent className="flex-1">
-                <div className="h-72 overflow-y-auto pr-3">
+                <div className="h-72 overflow-y-auto overscroll-contain pr-3">
                   {entries.length === 0 ? (
                     <EmptyState
                       size="compact"

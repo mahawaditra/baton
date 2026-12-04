@@ -254,7 +254,7 @@ export function SurveyForm({
               {!isLastPage
                 ? "Lanjut"
                 : isPending
-                  ? "Mengirim..."
+                  ? "Mengirim…"
                   : "Kirim survey"}
             </Button>
             {page > 0 && (

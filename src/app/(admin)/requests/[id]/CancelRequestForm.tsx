@@ -53,7 +53,7 @@ export function CancelRequestForm({ requestId }: { requestId: string }) {
       <AlertDialogFooter>
         <AlertDialogCancel disabled={isPending}>Keep request</AlertDialogCancel>
         <Button type="submit" variant="destructive" disabled={isPending}>
-          {isPending ? "Cancelling..." : "Cancel request"}
+          {isPending ? "Cancelling…" : "Cancel request"}
         </Button>
       </AlertDialogFooter>
     </form>

@@ -121,14 +121,22 @@ export default async function ArchivePage({
 
       <form className="flex flex-wrap items-center gap-2">
         <Input
+          type="search"
           name="borrower"
-          placeholder="Search borrower name"
+          aria-label="Search borrower name"
+          autoComplete="off"
+          spellCheck={false}
+          placeholder="Search borrower name…"
           defaultValue={borrower}
           className="max-w-xs"
         />
         <Input
+          type="search"
           name="instrument"
-          placeholder="Search instrument type/serial"
+          aria-label="Search instrument type or serial"
+          autoComplete="off"
+          spellCheck={false}
+          placeholder="Search instrument type/serial…"
           defaultValue={instrument}
           className="max-w-xs"
         />

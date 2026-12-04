@@ -70,7 +70,9 @@ export function AddAdminForm({ roles }: { roles: AdminRole[] }) {
               {...control}
               name="email"
               type="email"
-              placeholder="New admin email"
+              autoComplete="off"
+              spellCheck={false}
+              placeholder="New admin email…"
               required
             />
           )}
@@ -85,7 +87,8 @@ export function AddAdminForm({ roles }: { roles: AdminRole[] }) {
               {...control}
               name="name"
               type="text"
-              placeholder="New admin name"
+              autoComplete="off"
+              placeholder="New admin name…"
               required
               maxLength={ADMIN_NAME_MAX_LENGTH}
             />
@@ -114,7 +117,7 @@ export function AddAdminForm({ roles }: { roles: AdminRole[] }) {
           disabled={isPending}
           className="self-start sm:mt-[1.625rem]"
         >
-          {isPending ? "Adding..." : "Add admin"}
+          {isPending ? "Adding…" : "Add admin"}
         </Button>
       </div>
     </form>

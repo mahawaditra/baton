@@ -40,12 +40,15 @@ export function SignatoryLineAddFriendUrlField({
     <div className="flex flex-col gap-1">
       <div className="relative">
         <Input
+          inputMode="url"
           aria-label="LINE Add Friend link"
+          autoComplete="off"
+          spellCheck={false}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? "signatoryLineUrlError" : undefined}
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="https://line.me/ti/p/..."
+          placeholder="https://line.me/ti/p/…"
           disabled={disabled || pending}
           className="pr-16"
         />
@@ -57,7 +60,7 @@ export function SignatoryLineAddFriendUrlField({
           onClick={handleSave}
           className="absolute top-1/2 right-1.5 -translate-y-1/2"
         >
-          {pending ? "..." : "Save"}
+          {pending ? "…" : "Save"}
         </Button>
       </div>
       {error && <FieldError id="signatoryLineUrlError">{error}</FieldError>}

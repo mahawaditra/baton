@@ -18,6 +18,7 @@ type ContractField = {
   maxLength: number;
   type?: "text" | "tel";
   inputMode?: "numeric";
+  autoComplete?: "street-address";
   placeholder?: string;
   tabular?: boolean;
 };
@@ -30,22 +31,32 @@ const BORROWER_FIELDS: ContractField[] = [
     label: "Nomor KTP",
     maxLength: 16,
     inputMode: "numeric",
-    placeholder: "16 digit",
+    placeholder: "16 digit…",
     tabular: true,
   },
-  { name: "addressKtp", label: "Alamat (sesuai KTP)", maxLength: 300 },
-  { name: "addressDomicile", label: "Alamat domisili", maxLength: 300 },
+  {
+    name: "addressKtp",
+    label: "Alamat (sesuai KTP)",
+    maxLength: 300,
+    autoComplete: "street-address",
+  },
+  {
+    name: "addressDomicile",
+    label: "Alamat domisili",
+    maxLength: 300,
+    autoComplete: "street-address",
+  },
   {
     name: "faculty",
     label: "Fakultas",
     maxLength: 60,
-    placeholder: "mis. FIB",
+    placeholder: "mis. FIB…",
   },
   {
     name: "major",
     label: "Jurusan / program studi",
     maxLength: 60,
-    placeholder: "mis. Sastra Jepang",
+    placeholder: "mis. Sastra Jepang…",
   },
 ];
 
@@ -82,6 +93,7 @@ function ContractInput({
           name={field.name}
           type={field.type ?? "text"}
           inputMode={field.inputMode}
+          autoComplete={field.autoComplete ?? "off"}
           maxLength={field.maxLength}
           placeholder={field.placeholder}
           className={field.tabular ? "tabular" : undefined}

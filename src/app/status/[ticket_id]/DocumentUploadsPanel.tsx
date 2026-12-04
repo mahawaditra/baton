@@ -143,11 +143,11 @@ export function DocumentUploadsPanel({
   }
 
   function buttonLabel() {
-    if (compressing.length > 0) return "Memproses...";
+    if (compressing.length > 0) return "Memproses…";
     if (isPending) {
       return total > 1
         ? `Mengupload ${Math.min(completed + 1, total)} dari ${total}...`
-        : "Mengupload...";
+        : "Mengupload…";
     }
     return openSlots.length > 1 ? "Upload semua" : "Upload";
   }

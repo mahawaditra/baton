@@ -218,8 +218,7 @@ export function ComponentSections() {
               summary="Email berisi Ticket ID dan kode akses tidak masuk?"
             >
               <p className="mt-3 text-body text-foreground-2">
-                Cek folder Spam di email kamu dan tandai sebagai &quot;Bukan
-                spam&quot;.
+                Cek folder Spam di email kamu dan tandai sebagai “Bukan spam”.
               </p>
             </Disclosure>
           </Specimen>

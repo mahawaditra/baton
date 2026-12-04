@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import type { InstrumentStatus } from "@/generated/prisma/client";
 import { DataTable } from "@/components/DataTable";
 import { columns, type InstrumentWithDisplayLocation } from "./columns";
@@ -19,6 +19,7 @@ import { SegmentedControl } from "@/components/SegmentedControl";
 import { Hash, MapPin } from "lucide-react";
 import { toggleSetValue } from "@/lib/utils";
 import { useTableFit } from "@/lib/use-table-fit";
+import { useUrlOption, useUrlSet, useUrlText } from "@/lib/use-url-state";
 
 const MOBILE_SORT_OPTIONS = [
   { id: "section", label: "Section" },
@@ -26,6 +27,8 @@ const MOBILE_SORT_OPTIONS = [
 ] as const;
 
 type MobileSort = (typeof MOBILE_SORT_OPTIONS)[number]["id"];
+
+const MOBILE_SORT_IDS = MOBILE_SORT_OPTIONS.map((option) => option.id);
 
 const STATUS_VALUES: InstrumentStatus[] = [
   "available",
@@ -61,11 +64,15 @@ export function InstrumentsExplorer({
   instruments: InstrumentWithDisplayLocation[];
   action?: React.ReactNode;
 }) {
-  const [search, setSearch] = useState("");
-  const [sectionFilter, setSectionFilter] = useState<Set<string>>(new Set());
-  const [typeFilter, setTypeFilter] = useState<Set<string>>(new Set());
-  const [statusFilter, setStatusFilter] = useState<Set<string>>(new Set());
-  const [mobileSort, setMobileSort] = useState<MobileSort>("section");
+  const [search, setSearch] = useUrlText("q");
+  const [sectionFilter, setSectionFilter] = useUrlSet("section");
+  const [typeFilter, setTypeFilter] = useUrlSet("type");
+  const [statusFilter, setStatusFilter] = useUrlSet("status");
+  const [mobileSort, setMobileSort] = useUrlOption<MobileSort>(
+    "sort",
+    MOBILE_SORT_IDS,
+    "section",
+  );
   const { rootRef, tableFits, onOverflow } = useTableFit();
 
   function handleReset() {
@@ -202,6 +209,11 @@ export function InstrumentsExplorer({
       <div ref={rootRef} className="hidden flex-col gap-4 lg:flex">
         <div className="flex flex-wrap items-center gap-2">
           <Input
+            type="search"
+            name="q"
+            aria-label="Search instruments"
+            autoComplete="off"
+            spellCheck={false}
             placeholder="Search section, type, brand, serial number, location…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -245,6 +257,11 @@ export function InstrumentsExplorer({
 
       <div className="flex flex-col gap-3 lg:hidden">
         <Input
+          type="search"
+          name="q"
+          aria-label="Search instruments"
+          autoComplete="off"
+          spellCheck={false}
           placeholder="Search instruments…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}

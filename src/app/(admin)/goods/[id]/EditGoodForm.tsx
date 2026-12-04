@@ -47,7 +47,7 @@ export function EditGoodForm({
 
       <div className="flex gap-2">
         <Button type="submit" disabled={isPending}>
-          {isPending ? "Saving..." : "Save"}
+          {isPending ? "Saving…" : "Save"}
         </Button>
         <Link
           href={`/goods/${good.id}`}

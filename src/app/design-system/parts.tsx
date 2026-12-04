@@ -11,7 +11,10 @@ export function GroupHeading({
   children: React.ReactNode;
 }) {
   return (
-    <div id={id} className="scroll-mt-24 border-t border-border pt-10">
+    <div
+      id={id}
+      className="scroll-mt-4 border-t border-border pt-10 lg:scroll-mt-24"
+    >
       <Reveal>
         <BarlineHeading className="justify-start">{children}</BarlineHeading>
       </Reveal>
@@ -31,7 +34,7 @@ export function Subsection({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-24">
+    <section id={id} className="scroll-mt-4 lg:scroll-mt-24">
       <Reveal className="flex flex-col gap-4">
         <div data-reveal-child className="flex flex-col gap-1.5">
           <h3 className="text-h3 text-foreground">{title}</h3>

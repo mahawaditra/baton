@@ -52,7 +52,7 @@ export function CreateGoodForm({ locations }: { locations: string[] }) {
 
       <div className="flex gap-2">
         <Button type="submit" disabled={isPending}>
-          {isPending ? "Creating..." : "Create"}
+          {isPending ? "Creating…" : "Create"}
         </Button>
         <Link
           href="/goods"

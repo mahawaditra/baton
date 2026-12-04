@@ -245,7 +245,7 @@ export default async function RequestDetailPage({
               {showOngoing && (
                 <form action={revertFromOngoing.bind(null, id)}>
                   <SubmitButton
-                    pendingText="Moving..."
+                    pendingText="Moving…"
                     variant="outline"
                     size="sm"
                     className={TICKET_ACTION_CLASS}
@@ -392,7 +392,7 @@ export default async function RequestDetailPage({
 
             {request.status === "ready_to_pickup" && (
               <form action={confirmHandover.bind(null, id)}>
-                <SubmitButton pendingText="Confirming..." className="w-full">
+                <SubmitButton pendingText="Confirming…" className="w-full">
                   Confirm handover
                 </SubmitButton>
               </form>
@@ -400,7 +400,7 @@ export default async function RequestDetailPage({
 
             {isExtension && !latestPeriod?.startDate && (
               <form action={confirmExtension.bind(null, id)}>
-                <SubmitButton pendingText="Confirming..." className="w-full">
+                <SubmitButton pendingText="Confirming…" className="w-full">
                   Confirm extension
                 </SubmitButton>
               </form>
@@ -458,8 +458,8 @@ export default async function RequestDetailPage({
                             </SelectContent>
                           </Select>
                           <p className="text-xs text-foreground-2">
-                            Ignored if Condition is &quot;Pensiun&quot; or
-                            &quot;Hilang&quot; — forced to &quot;Nonaktif&quot;.
+                            Ignored if Condition is “Pensiun” or
+                            “Hilang” — forced to “Nonaktif”.
                           </p>
                         </div>
                       </div>
@@ -486,7 +486,7 @@ export default async function RequestDetailPage({
                     </p>
                   )}
                   <SubmitButton
-                    pendingText="Confirming..."
+                    pendingText="Confirming…"
                     className="self-start"
                   >
                     Confirm return

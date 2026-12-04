@@ -66,7 +66,7 @@ export function AdminGoogleLogin() {
         className="w-full"
       >
         <GoogleIcon />
-        {isPending ? "Membuka Google..." : "Masuk dengan Google"}
+        {isPending ? "Membuka Google…" : "Masuk dengan Google"}
       </Button>
       {error && (
         <Notice tone="danger" compact className="mt-2" aria-live="polite">

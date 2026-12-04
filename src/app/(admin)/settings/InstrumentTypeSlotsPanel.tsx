@@ -50,6 +50,7 @@ function InstrumentTypeSlotRow({
           size="icon-xs"
           disabled={!canEdit || pending || slot <= 1}
           onClick={() => adjust("decrease")}
+          aria-label={`Kurangi slot ${type}`}
         >
           <Minus className="h-3.5 w-3.5" />
         </Button>
@@ -60,6 +61,7 @@ function InstrumentTypeSlotRow({
           size="icon-xs"
           disabled={!canEdit || pending}
           onClick={() => adjust("increase")}
+          aria-label={`Tambah slot ${type}`}
         >
           <Plus className="h-3.5 w-3.5" />
         </Button>

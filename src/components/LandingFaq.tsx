@@ -42,7 +42,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Email berisi Ticket ID dan kode akses tidak masuk?",
-    a: 'Cek folder Spam di email kamu dan tandai sebagai "Bukan spam". Kalau masih belum ada juga, hubungi Ketua Logistik OSUI Mahawaditra.',
+    a: "Cek folder Spam di email kamu dan tandai sebagai “Bukan spam”. Kalau masih belum ada juga, hubungi Ketua Logistik OSUI Mahawaditra.",
   },
 ];
 

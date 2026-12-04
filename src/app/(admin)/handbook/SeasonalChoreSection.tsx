@@ -42,8 +42,8 @@ const TASKS = {
       <>
         <p>
           Dokumentasiin kondisi inventaris di satu titik waktu. Ada di Reports.
-          Kasih label yang jelas (contoh: &quot;Post Calang 2026&quot;),
-          hasilnya file XLSX tersimpan ke Drive dan ke-download otomatis.
+          Kasih label yang jelas (contoh: “Post Calang 2026”), hasilnya file
+          XLSX tersimpan ke Drive dan ke-download otomatis.
         </p>
         <p>
           Kalo pas jaman gw (anjng jaman gw ga tuh), Sheets tuh di-clone (Make a
@@ -67,15 +67,15 @@ const TASKS = {
         </p>
         <p>
           Yang terjadi: semua loan yang Sedang Dipinjam/Terlambat dan belum
-          pernah di-carry-over ditandain &quot;ongoing&quot; — statusnya sendiri
-          nggak berubah, countdown due date, reminder, extension, sama proses
-          return semua tetap jalan normal. Ini cuma buat misahin roster di
-          dashboard biar batch baru nggak numpuk campur sama loan lama.
+          pernah di-carry-over ditandain “ongoing” — statusnya sendiri nggak
+          berubah, countdown due date, reminder, extension, sama proses return
+          semua tetap jalan normal. Ini cuma buat misahin roster di dashboard
+          biar batch baru nggak numpuk campur sama loan lama.
         </p>
         <p>
           Salah pencet atau ada yang harusnya nggak ke-carry? Buka detail
-          request itu, ada tombol &quot;Move back to active roster&quot; di
-          bagian atas tiketnya.
+          request itu, ada tombol “Move back to active roster” di bagian atas
+          tiketnya.
         </p>
       </>
     ),

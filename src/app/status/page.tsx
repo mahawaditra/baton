@@ -49,8 +49,10 @@ export default async function StatusSearchPage({
               id="q"
               name="q"
               type="text"
+              autoComplete="off"
+              spellCheck={false}
               inputMode="numeric"
-              placeholder="mis. 26071234"
+              placeholder="mis. 26071234…"
               defaultValue={q ?? ""}
               className={HERO_INPUT_CLASS}
               required

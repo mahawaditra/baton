@@ -11,13 +11,13 @@ const PLATFORMS = [
 const STEPS: Record<(typeof PLATFORMS)[number]["id"], string[]> = {
   android: [
     "Klik menu (titik 3 di kanan atas or something like that).",
-    'Pilih "Add to Home Screen".',
-    'Kalo ditanya as shortcut or app, pilih "app".',
+    "Pilih “Add to Home Screen”.",
+    "Kalo ditanya as shortcut or app, pilih “app”.",
   ],
   ios: [
     "Buka di Safari.",
     "Klik Share (kotak dengan panah ke atas).",
-    'Pilih "Add to Home Screen".',
+    "Pilih “Add to Home Screen”.",
   ],
 };
 

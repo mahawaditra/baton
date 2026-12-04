@@ -53,10 +53,11 @@ export default async function ReportsPage() {
                 <Input
                   id="label"
                   name="label"
-                  placeholder="Label (e.g. Post Calang 2026)"
+                  autoComplete="off"
+                  placeholder="Label (e.g. Post Calang 2026)…"
                 />
               </div>
-              <SubmitButton pendingText="Exporting...">
+              <SubmitButton pendingText="Exporting…">
                 Export snapshot
               </SubmitButton>
             </form>

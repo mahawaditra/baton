@@ -106,7 +106,9 @@ export function HandoverButton({ staffCount }: { staffCount: number }) {
                   {...control}
                   name="email"
                   type="email"
-                  placeholder="New Ketua email"
+                  autoComplete="off"
+                  spellCheck={false}
+                  placeholder="New Ketua email…"
                   required
                   disabled={pending}
                   value={email}
@@ -121,7 +123,7 @@ export function HandoverButton({ staffCount }: { staffCount: number }) {
                   {...control}
                   name="name"
                   type="text"
-                  placeholder="New Ketua name"
+                  placeholder="New Ketua name…"
                   required
                   maxLength={ADMIN_NAME_MAX_LENGTH}
                   disabled={pending}
@@ -143,8 +145,8 @@ export function HandoverButton({ staffCount }: { staffCount: number }) {
             </AlertDialogCancel>
             <HoldButton
               label="Hold to sacrifice"
-              holdingLabel="Keep holding..."
-              pendingLabel="Sacrificing..."
+              holdingLabel="Keep holding…"
+              pendingLabel="Sacrificing…"
               pending={pending}
               disabled={!canSacrifice}
               describedBy={canSacrifice ? undefined : "handoverHint"}

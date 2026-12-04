@@ -45,7 +45,7 @@ export const TROUBLESHOOTING_GROUPS: TroubleshootingGroup[] = [
       },
       {
         id: "terlalu-banyak-percobaan",
-        title: 'Peminjam kena "Terlalu banyak percobaan"',
+        title: "Peminjam kena “Terlalu banyak percobaan”",
         owner: "self",
         why: [
           "Muncul setelah 5 kali salah masukin kode akses dalam 10 menit. Kode yang bener tetep bisa dipakai walaupun pesan ini lagi muncul.",
@@ -57,7 +57,7 @@ export const TROUBLESHOOTING_GROUPS: TroubleshootingGroup[] = [
       },
       {
         id: "download-kontrak",
-        title: 'Tombol "Download kontrak" nggak kerespon di HP',
+        title: "Tombol “Download kontrak” nggak kerespon di HP",
         owner: "self",
         incidentDate: "Sep 2026",
         why: ["Biasanya jaringan goyang pas mobile Safari."],
@@ -112,7 +112,7 @@ export const TROUBLESHOOTING_GROUPS: TroubleshootingGroup[] = [
           "Status bukan Ditempatkan atau Nonaktif.",
           "Condition Baik atau Perlu Perbaikan, bukan Pensiun atau Hilang.",
           "Loanable nyala.",
-          'Nama tipenya mengandung jenis yang diminta peminjam, misal request "Trumpet" cocok ke "Trumpet Bb".',
+          "Nama tipenya mengandung jenis yang diminta peminjam, misal request “Trumpet” cocok ke “Trumpet Bb”.",
           "Slot masih ada yang kosong. Kalau penuh dan emang mau di-share, minta Ketua naikin.",
         ],
         note: "Kalau statusnya Ditempatkan karena dipegang peminjam pre-BATON, lihat kasus pre-BATON di bawah.",
@@ -155,10 +155,10 @@ export const TROUBLESHOOTING_GROUPS: TroubleshootingGroup[] = [
         ],
         steps: [
           "Ketua naikin slot tipe itu (button +), misal Contrabass jadi 2. Nggak bisa diturunin lagi kalau ada unit yang lagi dipegang sejumlah itu.",
-          'Instrumennya tetep muncul di assignable instruments walaupun statusnya udah "Dibooking"/"Dipinjam", jadi assign aja seperti biasa.',
+          "Instrumennya tetep muncul di assignable instruments walaupun statusnya udah “Dibooking”/“Dipinjam”, jadi assign aja seperti biasa.",
           "Pas return, kondisi/status FINAL baru diminta dari peminjam yang TERAKHIR. Kalau masih ada yang megang, admin cuma nutup peminjaman orang itu doang.",
         ],
-        note: 'Location di detail instrumen otomatis nunjukin gabungan nama semua peminjam aktif (contoh: "Adit (2020) & David (2020)"), jadi nggak perlu dicatet manual di Notes.',
+        note: "Location di detail instrumen otomatis nunjukin gabungan nama semua peminjam aktif (contoh: “Adit (2020) & David (2020)”), jadi nggak perlu dicatet manual di Notes.",
       },
       {
         id: "pre-baton-di-share",
@@ -203,12 +203,12 @@ export const TROUBLESHOOTING_GROUPS: TroubleshootingGroup[] = [
         owner: "ketua",
         incidentDate: "Sep 2026",
         why: [
-          'Link "Add Friend" LINE itu BUKAN dirakit dari LINE ID biasa, tapi link/token khusus dari app LINE si ketua (Profile → QR code → Copy link). Token ini kadaluarsa kalau ketua nge-klik "Regenerate" lagi setelah link lama dipasang di Settings.',
+          "Link “Add Friend” LINE itu BUKAN dirakit dari LINE ID biasa, tapi link/token khusus dari app LINE si ketua (Profile → QR code → Copy link). Token ini kadaluarsa kalau ketua nge-klik “Regenerate” lagi setelah link lama dipasang di Settings.",
         ],
         steps: [
           "Minta ketua buka app LINE-nya, generate ulang link Add Friend, terus copy.",
-          'Paste ke field "LINE Add Friend Link" di Settings. Centang dulu "Enable LINE" kalau belum, field-nya baru muncul.',
-          'Klik Save di ujung field itu, bukan "Save loan settings" — dua-duanya independen.',
+          "Paste ke field “LINE Add Friend Link” di Settings. Centang dulu “Enable LINE” kalau belum, field-nya baru muncul.",
+          "Klik Save di ujung field itu, bukan “Save loan settings” — dua-duanya independen.",
         ],
       },
       {
@@ -216,7 +216,7 @@ export const TROUBLESHOOTING_GROUPS: TroubleshootingGroup[] = [
         title: "Salah pencet Transfer to Ongoing buat semua loan",
         owner: "zenka",
         why: [
-          'Buat 1-2 loan doang, ada tombol "Move back to active roster" di detail request-nya. Tapi kalau salah pencet buat SEMUA loan sekaligus, itu nggak ada tombolnya — butuh buka database (Supabase) langsung.',
+          "Buat 1-2 loan doang, ada tombol “Move back to active roster” di detail request-nya. Tapi kalau salah pencet buat SEMUA loan sekaligus, itu nggak ada tombolnya — butuh buka database (Supabase) langsung.",
         ],
         steps: [
           "Jangan coba-coba sendiri dari admin panel.",

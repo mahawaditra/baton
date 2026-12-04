@@ -1,3 +1,4 @@
+import { THEME_COLORS } from "@/lib/theme-colors";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -13,7 +14,7 @@ import { TombstoneCard } from "./TombstoneCard";
 export const revalidate = 300;
 
 export const viewport: Viewport = {
-  themeColor: "#11111f",
+  themeColor: THEME_COLORS.dark,
 };
 
 const LEGACY_DESCRIPTION =
@@ -40,7 +41,7 @@ export default async function LegacyPage() {
 
   return (
     <AuroraBackground>
-      <main className="px-6 py-12 sm:px-10 lg:px-16">
+      <main id="main" className="px-6 py-12 sm:px-10 lg:px-16">
         <div className="mx-auto flex max-w-[112rem] flex-col gap-16">
           <div className="flex flex-col items-center gap-4">
             <Link

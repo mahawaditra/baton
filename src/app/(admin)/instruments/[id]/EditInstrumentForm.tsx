@@ -183,7 +183,7 @@ export function EditInstrumentForm({
 
       <div className="flex gap-2">
         <Button type="submit" disabled={isPending}>
-          {isPending ? "Saving..." : "Save"}
+          {isPending ? "Saving…" : "Save"}
         </Button>
         <Link
           href={`/instruments/${instrument.id}`}

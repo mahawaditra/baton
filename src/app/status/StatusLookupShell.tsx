@@ -11,7 +11,10 @@ export function StatusLookupShell({
   children: React.ReactNode;
 }) {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-8 p-6 py-12">
+    <main
+      id="main"
+      className="flex flex-1 flex-col items-center justify-center gap-8 p-6 py-12"
+    >
       <div className="w-full max-w-sm text-center">
         <div className="text-micro uppercase text-gold-soft-foreground">
           Status peminjaman

@@ -67,7 +67,7 @@ export function Stage2Form({
           />
 
           <Button type="submit" disabled={isPending} className="self-start">
-            {isPending ? "Memproses..." : "Buat kontrak"}
+            {isPending ? "Memproses…" : "Buat kontrak"}
           </Button>
         </form>
       </CardContent>

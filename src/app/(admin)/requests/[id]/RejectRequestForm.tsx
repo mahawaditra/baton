@@ -45,7 +45,7 @@ export function RejectRequestForm({ requestId }: { requestId: string }) {
           <Textarea
             {...control}
             name="reason"
-            placeholder="Reason for rejection"
+            placeholder="Reason for rejection…"
             required
           />
         )}
@@ -53,7 +53,7 @@ export function RejectRequestForm({ requestId }: { requestId: string }) {
       <AlertDialogFooter>
         <AlertDialogCancel disabled={isPending}>Keep request</AlertDialogCancel>
         <Button type="submit" variant="destructive" disabled={isPending}>
-          {isPending ? "Rejecting..." : "Reject request"}
+          {isPending ? "Rejecting…" : "Reject request"}
         </Button>
       </AlertDialogFooter>
     </form>

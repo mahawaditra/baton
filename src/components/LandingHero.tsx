@@ -171,10 +171,10 @@ export function LandingHero() {
         </p>
       </div>
 
-      <main className="relative z-10 flex w-full flex-col gap-8 px-6 pt-8 pb-10 lg:px-10">
+      <main id="main" className="relative z-10 flex w-full flex-col gap-8 px-6 pt-8 pb-10 lg:px-10">
         <div className="flex flex-1 flex-col justify-center gap-8 lg:hidden">
           <h1 className="m-0 leading-[0.85]">
-            <span className="inline-block font-heading text-[clamp(4.5rem,22vw,7rem)] font-bold tracking-[-0.03em] text-hero-fg">
+            <span translate="no" className="inline-block font-heading text-[clamp(4.5rem,22vw,7rem)] font-bold tracking-[-0.03em] text-hero-fg">
               BATON
             </span>
           </h1>
@@ -203,7 +203,7 @@ export function LandingHero() {
         <div className="hidden lg:flex lg:flex-col lg:gap-8">
           <div className="grid grid-cols-[auto_minmax(0,1fr)] items-stretch gap-10">
             <h1 className="m-0 leading-[0.82]">
-              <span
+              <span translate="no"
                 ref={wordmarkRef}
                 className="-ml-[0.05em] inline-block font-heading text-[clamp(7rem,18vw,27rem)] leading-[0.82] font-bold tracking-[-0.04em] text-hero-fg"
               >

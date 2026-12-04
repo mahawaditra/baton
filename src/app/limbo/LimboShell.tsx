@@ -56,7 +56,10 @@ export function LimboShell({ children }: { children: React.ReactNode }) {
     <SetLimboMoodContext value={setMood}>
       <AuroraBackground data-limbo-mood={state.mood} style={focusStyle}>
         <div aria-hidden className="limbo-veil fixed inset-0" />
-        <main className="relative flex min-h-dynamic items-center justify-center px-6 py-8">
+        <main
+          id="main"
+          className="relative flex min-h-dynamic items-center justify-center px-6 py-8"
+        >
           <div className="limbo-card w-full max-w-xl gold-hairline corner-arch rounded-t-[50%_9rem] rounded-b-3xl shadow-sm">
             <div className="legacy-plaque relative flex flex-col items-center gap-6 corner-arch rounded-t-[50%_9rem] rounded-b-3xl px-6 pt-12 pb-10 text-center sm:px-10">
               <span
