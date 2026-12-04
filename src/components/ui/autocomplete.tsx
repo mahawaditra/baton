@@ -49,7 +49,7 @@ function AutocompleteContent({
         <AutocompletePrimitive.Popup
           data-slot="autocomplete-content"
           className={cn(
-            "max-h-(--available-height) w-(--anchor-width) overflow-x-hidden overflow-y-auto rounded-md border border-border bg-popover text-popover-foreground shadow-md",
+            "max-h-(--available-height) w-(--anchor-width) overflow-x-hidden overflow-y-auto nest-radius-md nest-inset-[5px] rounded-md border border-border bg-popover text-popover-foreground shadow-md",
             className,
           )}
           {...props}
@@ -96,7 +96,7 @@ function AutocompleteItem({
     <AutocompletePrimitive.Item
       data-slot="autocomplete-item"
       className={cn(
-        "relative flex w-full cursor-(--cursor-normal) items-center rounded-sm px-2 py-1.5 text-sm outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground",
+        "relative flex w-full cursor-(--cursor-normal) items-center rounded-nested-sm px-2 py-1.5 text-sm outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground",
         className,
       )}
       {...props}

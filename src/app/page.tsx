@@ -78,7 +78,7 @@ export default async function Home() {
                     )}
                     <span
                       className={cn(
-                        "relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-heading text-title font-semibold ring-4 ring-background",
+                        "relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-heading text-title font-semibold ring-4 ring-background select-none",
                         stepMarkerClass(index),
                       )}
                     >
@@ -92,7 +92,7 @@ export default async function Home() {
                       )}
                     </span>
                     <div className="min-w-0 pt-2 lg:pt-0">
-                      <h3 className="text-title text-foreground">
+                      <h3 className="text-title text-foreground select-none">
                         {step.title}
                       </h3>
                       <p className="mt-1 text-body text-foreground-2">

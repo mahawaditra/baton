@@ -3,7 +3,7 @@ import { HANDBOOK_ROLES, ROLE_CAPABILITIES } from "./role-capabilities";
 
 function RoleChip({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-full bg-muted px-2 py-0.5 text-caption text-foreground-2">
+    <span className="pill pill-x-2 pill-y-0.5 bg-muted text-caption text-foreground-2">
       {children}
     </span>
   );

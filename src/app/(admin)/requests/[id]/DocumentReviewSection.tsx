@@ -111,7 +111,7 @@ export function DocumentReviewSection({
                     </a>
                     <span
                       className={cn(
-                        "shrink-0 rounded-full px-2.5 py-1 text-micro uppercase",
+                        "shrink-0 pill pill-x-2.5 pill-y-1 text-micro uppercase",
                         style,
                       )}
                     >

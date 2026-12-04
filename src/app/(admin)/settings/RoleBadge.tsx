@@ -17,9 +17,9 @@ export function RoleBadge({ role }: { role: AdminRole }) {
   const Icon = badge.icon;
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-micro ${badge.className}`}
+      className={`inline-flex items-center pill pill-x-2 pill-y-0.5 pill-icon-3 text-micro ${badge.className}`}
     >
-      <Icon className="h-3 w-3" strokeWidth={2} />
+      <Icon data-pill-icon="start" className="h-3 w-3" strokeWidth={2} />
       {getRoleLabel(role)}
     </span>
   );

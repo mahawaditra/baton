@@ -15,13 +15,18 @@ export function StatusPill({
   return (
     <span
       className={cn(
-        "inline-flex h-[22px] items-center gap-1.5 whitespace-nowrap px-2 text-micro uppercase",
-        variant === "pill" ? "rounded-full" : "rounded-sm",
+        "inline-flex h-[22px] items-center whitespace-nowrap text-micro uppercase",
+        variant === "pill"
+          ? "pill pill-x-2 pill-y-[3px] pill-icon-1.5"
+          : "gap-1.5 rounded-sm px-2",
         tone.bg,
         tone.fg,
       )}
     >
-      <span className={cn("h-1.5 w-1.5 rounded-full", tone.dot)} />
+      <span
+        data-pill-icon="start"
+        className={cn("h-1.5 w-1.5 rounded-full", tone.dot)}
+      />
       {children}
     </span>
   );

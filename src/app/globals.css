@@ -420,8 +420,17 @@
   :where(:disabled, [aria-disabled="true"]) {
     cursor: var(--cursor-unavailable);
   }
+  ::before,
+  ::after {
+    corner-shape: inherit;
+  }
+  summary,
+  [aria-hidden="true"] {
+    user-select: none;
+  }
   * {
     @apply border-border outline-ring/50;
+    corner-shape: squircle;
     scrollbar-width: thin;
     scrollbar-color: var(--border-strong) transparent;
   }
@@ -448,6 +457,101 @@
   }
   html:not(.dark):has([data-landing-hero]) body {
     background-color: var(--hero-bg);
+  }
+}
+
+.rounded-full,
+[class*="before:rounded-full"]::before,
+[class*="after:rounded-full"]::after,
+[data-sonner-toast] [data-icon] {
+  corner-shape: round;
+}
+
+.corner-arch {
+  corner-top-left-shape: round;
+  corner-top-right-shape: round;
+}
+
+@utility nest-radius-* {
+  --nest-radius: --value(--radius-*);
+}
+
+@utility nest-inset-* {
+  --nest-inset: --spacing(--value(number));
+  --nest-inset: --value([length]);
+}
+
+@utility pill-x-* {
+  --pill-x: --spacing(--value(number));
+  --pill-x: --value([length]);
+}
+
+@utility pill-y-* {
+  --pill-y: --spacing(--value(number));
+  --pill-y: --value([length]);
+}
+
+@utility pill-icon-* {
+  --pill-icon: --spacing(--value(number));
+  --pill-icon: --value([length]);
+}
+
+@utility pill {
+  --pill-radius: calc(var(--pill-y, 0px) + 0.5lh);
+  --pill-text-x: calc(
+    var(--pill-x, 0px) + var(--pill-radius) * (1 - pi / 4)
+  );
+  --pill-icon-edge: calc(
+    var(--pill-y, 0px) + (1lh - var(--pill-icon, 1lh)) / 2 -
+      var(--pill-text-x)
+  );
+  border-radius: var(--radius-full);
+  corner-shape: round;
+  padding-block: var(--pill-y, 0px);
+  padding-inline: var(--pill-text-x);
+  column-gap: max(var(--pill-y, 0px), var(--pill-x, 0px) - (1lh - 1cap) / 2);
+
+  & > [data-pill-icon="start"] {
+    margin-inline-start: var(--pill-icon-edge);
+  }
+
+  & > [data-pill-icon="end"] {
+    margin-inline-end: var(--pill-icon-edge);
+  }
+}
+
+@utility rounded-nested-* {
+  --nested-own: --value(--radius-*);
+  --nested-outer: var(--nest-radius, calc(var(--nested-own) * 2));
+  --nested-inset: var(--nest-inset, 100vmax);
+  border-radius: max(
+    var(--nested-outer) - var(--nested-inset),
+    var(--nested-outer) / 2
+  );
+
+  @supports (scale: progress(1, 0, 2)) {
+    border-radius: max(
+      var(--nested-outer) - var(--nested-inset),
+      var(--nested-outer) / 2 + (var(--nested-own) - var(--nested-outer) / 2) *
+        progress(
+          var(--nested-inset),
+          var(--nested-outer),
+          var(--nested-outer) * 2
+        )
+    );
+  }
+}
+
+@supports (corner-shape: squircle) {
+  :root {
+    --radius-xs: 0.1875rem;
+    --radius-sm: 0.375rem;
+    --radius: 0.5625rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1.125rem;
+    --radius-xl: 1.5rem;
+    --radius-2xl: 1.5rem;
+    --radius-3xl: 2.25rem;
   }
 }
 

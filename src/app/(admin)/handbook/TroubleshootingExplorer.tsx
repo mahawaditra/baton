@@ -56,7 +56,7 @@ function EntryRow({
           </span>
           <span
             className={cn(
-              "shrink-0 rounded-full px-2 py-0.5 text-caption",
+              "shrink-0 pill pill-x-2 pill-y-0.5 text-caption",
               OWNER_CHIP_CLASS[entry.owner],
             )}
           >

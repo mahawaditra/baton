@@ -38,12 +38,15 @@ export function FacetFilter({
           </span>
         )}
       </PopoverTrigger>
-      <PopoverContent className="w-56 p-2" align="start">
+      <PopoverContent
+        className="w-56 nest-radius-md nest-inset-[9px] p-2"
+        align="start"
+      >
         <div className="flex max-h-64 flex-col gap-0.5 overflow-y-auto">
           {options.map((option) => (
             <label
               key={option}
-              className="flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm hover:bg-muted"
+              className="flex items-center gap-2 rounded-nested-sm px-2 py-1.5 text-sm hover:bg-muted"
             >
               <Checkbox
                 checked={selected.has(option)}

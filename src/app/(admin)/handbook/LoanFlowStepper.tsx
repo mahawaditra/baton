@@ -132,7 +132,7 @@ function ActorChip({ actor }: { actor: Actor }) {
   return (
     <span
       className={cn(
-        "rounded-full px-2 py-0.5 text-micro uppercase",
+        "pill pill-x-2 pill-y-0.5 text-micro uppercase",
         ACTOR_STYLE[actor],
       )}
     >

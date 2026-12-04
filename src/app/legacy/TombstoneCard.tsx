@@ -17,11 +17,11 @@ export function TombstoneCard({ tombstone }: { tombstone: Tombstone }) {
   const twoColumns = usesTwoStaffColumns(tombstone.staffNames.length);
 
   return (
-    <article className="flex w-[19.5rem] shrink-0 gold-hairline rounded-t-[9.75rem] rounded-b-2xl shadow-sm transition-shadow hover:shadow-[0_12px_36px_-12px_color-mix(in_oklab,var(--gold)_45%,transparent)]">
-      <div className="legacy-plaque relative flex min-h-[36.75rem] flex-1 flex-col items-center gap-3 rounded-t-[9.75rem] rounded-b-2xl px-6 pt-7 pb-9 text-center">
+    <article className="flex w-[19.5rem] shrink-0 gold-hairline corner-arch rounded-t-[9.75rem] rounded-b-2xl shadow-sm transition-shadow hover:shadow-[0_12px_36px_-12px_color-mix(in_oklab,var(--gold)_45%,transparent)]">
+      <div className="legacy-plaque relative flex min-h-[36.75rem] flex-1 flex-col items-center gap-3 nest-radius-2xl nest-inset-2.5 corner-arch rounded-t-[9.75rem] rounded-b-2xl px-6 pt-7 pb-9 text-center">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-2.5 rounded-t-[9.25rem] rounded-b-xl border border-gold/30"
+          className="pointer-events-none absolute inset-2.5 corner-arch rounded-nested-xl rounded-t-[9.125rem] border border-gold/30"
         />
 
         <span className="legacy-emblem-glow block">

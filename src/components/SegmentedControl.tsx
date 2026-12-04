@@ -4,10 +4,10 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const INNER_RADIUS = "rounded-[calc(var(--radius-lg)-3px)]";
+const INNER_RADIUS = "rounded-nested-md";
 
 const OPTION_CLASS =
-  "relative z-10 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-center text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+  "relative z-10 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-center text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors select-none duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 const ACTIVE_OPTION_CLASS = "font-semibold text-foreground";
 
 function isPlainClick(event: React.MouseEvent) {
@@ -39,7 +39,7 @@ export function SegmentedControl<T extends string>({
       role="group"
       aria-label={ariaLabel}
       className={cn(
-        "rounded-lg border border-border bg-surface-2 p-[3px]",
+        "nest-radius-lg nest-inset-[4px] rounded-lg border border-border bg-surface-2 p-[3px]",
         className,
       )}
     >

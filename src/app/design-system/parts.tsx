@@ -35,9 +35,7 @@ export function Subsection({
       <Reveal className="flex flex-col gap-4">
         <div data-reveal-child className="flex flex-col gap-1.5">
           <h3 className="text-h3 text-foreground">{title}</h3>
-          <p className="max-w-prose text-body text-foreground-2">
-            {description}
-          </p>
+          <p className="text-body text-foreground-2">{description}</p>
         </div>
         {Children.map(children, (child, index) => (
           <div data-reveal-child style={staggerStyle(index + 1)}>

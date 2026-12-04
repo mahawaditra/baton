@@ -70,7 +70,7 @@ export function TicketLabel({
     <Element
       htmlFor={htmlFor}
       className={cn(
-        "text-micro uppercase text-gold dark:text-gold-soft-foreground",
+        "text-micro uppercase text-gold select-none dark:text-gold-soft-foreground",
         className,
       )}
     >

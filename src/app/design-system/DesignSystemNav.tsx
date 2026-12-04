@@ -109,7 +109,7 @@ export function DesignSystemChips() {
               data-section={item.id}
               aria-current={isActive ? "location" : undefined}
               className={cn(
-                "shrink-0 rounded-full border px-3 py-1.5 text-caption transition-colors duration-200 motion-reduce:transition-none",
+                "shrink-0 pill pill-x-3 pill-y-1.5 border text-caption select-none transition-colors duration-200 motion-reduce:transition-none",
                 isActive
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-border bg-surface text-foreground-2",

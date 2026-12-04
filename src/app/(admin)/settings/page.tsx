@@ -97,12 +97,12 @@ export default async function SettingsPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <RoleBadge role={admin.role} />
                       {admin.handoverAt && (
-                        <span className="inline-flex items-center rounded-full bg-warning-soft px-2 py-0.5 text-micro text-warning-soft-foreground">
+                        <span className="inline-flex items-center pill pill-x-2 pill-y-0.5 bg-warning-soft text-micro text-warning-soft-foreground">
                           Handing over
                         </span>
                       )}
                       {!admin.isActive && (
-                        <span className="inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-micro text-muted-foreground">
+                        <span className="inline-flex items-center pill pill-x-2 pill-y-0.5 bg-muted text-micro text-muted-foreground">
                           Inactive
                         </span>
                       )}

@@ -89,7 +89,7 @@ export function NoticeRow({
     <div className={cn("flex items-start gap-3", className)}>
       <span
         className={cn(
-          "flex h-9 w-9 shrink-0 items-center justify-center rounded-md",
+          "flex h-9 w-9 shrink-0 items-center justify-center rounded-nested-md",
           style.chip,
         )}
       >
@@ -174,7 +174,11 @@ export function Notice({
 
   return (
     <div
-      className={cn("rounded-md border px-4 py-3.5", style.surface, className)}
+      className={cn(
+        "nest-radius-md nest-inset-[15px] rounded-md border px-4 py-3.5",
+        style.surface,
+        className,
+      )}
       {...props}
     >
       <NoticeRow

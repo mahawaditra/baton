@@ -80,7 +80,7 @@ export function LandingDesignSystem() {
 
         <Reveal className="relative mx-auto grid max-w-4xl grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <div className="flex flex-col items-start gap-3">
-            <span className="text-micro text-gold-soft-foreground uppercase">
+            <span className="text-micro text-gold-soft-foreground uppercase select-none">
               Behind the score
             </span>
             <h2 className="font-heading text-h2 text-foreground">

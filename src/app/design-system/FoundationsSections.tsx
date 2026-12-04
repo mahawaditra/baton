@@ -5,6 +5,7 @@ import {
   type DynamicGlyphName,
   type MusicGlyphName,
 } from "@/components/MusicGlyph";
+import { Music } from "lucide-react";
 import { REQUESTABLE_INSTRUMENT_TYPES } from "@/lib/constants";
 import { CURSOR_NAMES, type CursorName } from "@/lib/cursors";
 import { cn } from "@/lib/utils";
@@ -49,6 +50,24 @@ const ROLE_GROUPS = [
 
 const RADII = ["xs", "sm", "", "md", "lg", "xl"];
 const SHADOWS = ["sm", "md", "lg", "popover"];
+const PILL_SAMPLE_CLASS =
+  "inline-flex items-center bg-primary/15 text-body text-foreground";
+const PILL_VARIANTS = [
+  {
+    label: "rounded-full",
+    className: "gap-2 rounded-full px-4 py-2",
+  },
+  {
+    label: "pill",
+    className: "pill pill-x-4 pill-y-2 pill-icon-4",
+  },
+];
+const NESTED_INSETS = [
+  { label: "R − d", className: "nest-inset-[5px] p-1" },
+  { label: "½R", className: "nest-inset-[13px] p-3" },
+  { label: "easing", className: "nest-inset-[25px] p-6" },
+  { label: "own", className: "nest-inset-[37px] p-9" },
+];
 
 const MOTION = [
   {
@@ -270,7 +289,7 @@ export function FoundationsSections({ tokens }: { tokens: DesignTokens }) {
       <Subsection
         id="shape"
         title="Radius & shadow"
-        description="Small radii and thin borders keep things quiet. Nested corners subtract the padding: a 12px box with 3px padding holds a 9px inner corner. Shadows are tinted with the primary ink, never pure black."
+        description="Small radii and thin borders keep things quiet. Corners are squircles wherever the browser supports corner-shape, with every radius scaled ×1.5 so they read the same size; pills, circles and arches stay round. A nested corner takes the outer radius minus the inset, never drops below half the outer radius, and eases back to its own radius once the inset reaches twice the outer radius. Pills pad for their round ends: text gets r × (1 − π/4) more room, and an icon at an end sits concentric with the curve. Shadows are tinted with the primary ink, never pure black."
       >
         <div data-reveal-grid className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Specimen label="Radius tokens" className="items-end">
@@ -302,6 +321,58 @@ export function FoundationsSections({ tokens }: { tokens: DesignTokens }) {
               </div>
             ))}
           </Specimen>
+          <div className="md:col-span-2">
+            <Specimen label="Nested corners" className="justify-center gap-5">
+              {NESTED_INSETS.map((inset) => (
+                <div
+                  key={inset.label}
+                  className="flex flex-col items-center gap-2"
+                >
+                  <span
+                    className={cn(
+                      "flex h-32 w-32 rounded-lg border border-dashed border-border-strong nest-radius-lg",
+                      inset.className,
+                    )}
+                  >
+                    <span className="flex-1 rounded-nested-xl bg-primary/15" />
+                  </span>
+                  <span className="tabular text-micro text-muted-foreground">
+                    {inset.label}
+                  </span>
+                </div>
+              ))}
+            </Specimen>
+          </div>
+          <div className="md:col-span-2">
+            <Specimen label="Pill optics" className="justify-center gap-10">
+              {PILL_VARIANTS.map((variant) => (
+                <div
+                  key={variant.label}
+                  className="flex flex-col items-center gap-3"
+                >
+                  <span className={cn(PILL_SAMPLE_CLASS, variant.className)}>
+                    <Music
+                      data-pill-icon="start"
+                      className="h-4 w-4"
+                      strokeWidth={1.75}
+                    />
+                    Ensemble
+                  </span>
+                  <span className={cn(PILL_SAMPLE_CLASS, variant.className)}>
+                    Ensemble
+                    <Music
+                      data-pill-icon="end"
+                      className="h-4 w-4"
+                      strokeWidth={1.75}
+                    />
+                  </span>
+                  <span className="text-micro text-muted-foreground">
+                    {variant.label}
+                  </span>
+                </div>
+              ))}
+            </Specimen>
+          </div>
         </div>
       </Subsection>
 

@@ -86,7 +86,7 @@ function BoardCard({ request }: { request: RequestRow }) {
   const ChipIcon = chipStyle?.icon;
 
   return (
-    <div className="relative flex flex-col gap-2 rounded-lg border border-border bg-surface p-3 shadow-sm transition-[translate,box-shadow] has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50 active:translate-y-px lg:hover:-translate-y-0.5 lg:hover:shadow-md">
+    <div className="relative flex flex-col gap-2 nest-radius-lg nest-inset-[13px] rounded-lg border border-border bg-surface p-3 shadow-sm transition-[translate,box-shadow] has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50 active:translate-y-px lg:hover:-translate-y-0.5 lg:hover:shadow-md">
       <div className="flex items-start justify-between gap-2">
         <Link
           href={`/requests/${request.id}`}
@@ -113,7 +113,7 @@ function BoardCard({ request }: { request: RequestRow }) {
 
       {chip && chipStyle && ChipIcon && (
         <span
-          className={`flex w-fit max-w-full items-start gap-1.5 rounded-sm px-2 py-1 text-xs font-medium leading-4 ${chipStyle.className}`}
+          className={`flex w-fit max-w-full items-start gap-1.5 rounded-nested-sm px-2 py-1 text-xs font-medium leading-4 ${chipStyle.className}`}
         >
           <ChipIcon className="mt-px h-3.5 w-3.5 shrink-0" strokeWidth={2} />
           {chip.label}

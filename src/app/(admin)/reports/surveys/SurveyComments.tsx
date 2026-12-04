@@ -97,7 +97,7 @@ export function SurveyComments({
             >
               <CardHeader className="grid-cols-[1fr_auto] gap-3">
                 <CardTitle className="text-title">{comment.label}</CardTitle>
-                <span className="tabular rounded-full bg-muted px-2 py-0.5 text-caption text-foreground-2">
+                <span className="tabular pill pill-x-2 pill-y-0.5 bg-muted text-caption text-foreground-2">
                   {normalizedQuery
                     ? `${entries.length} of ${comment.entries.length}`
                     : comment.entries.length}

@@ -37,6 +37,7 @@ export function CrewPhoto({
         className={cn(
           "relative h-full w-full overflow-hidden bg-muted",
           radius,
+          featured && "nest-radius-3xl nest-inset-2",
         )}
       >
         {hasPhoto ? (
@@ -69,7 +70,7 @@ export function CrewPhoto({
         {featured && (
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-2 rounded-2xl border border-gold/35"
+            className="pointer-events-none absolute inset-2 rounded-nested-2xl border border-gold/35"
           />
         )}
       </div>
